@@ -18,6 +18,11 @@ weights and thresholds were chosen by hand, and nothing has been checked against
 ground truth. The app says so out loud — every score carries an evidence tier in the
 UI. See "Are the composite scores actually valid?" below.
 
+**Settling** (`public/settle/`) is a separate, simpler piece: glowing dust that comes to rest as the breath gets
+longer and softer. The Polar H10 leads; the Muse adds head movement and a loose guess at mental busyness, and gives a
+rougher breath from its pulse sensor when worn alone. Everything is compared with the wearer's own first breaths.
+Open `https://edahnsmall-maker.github.io/muse/public/settle/` in Chrome. Test: `node test-settle.js`.
+
 There are **two ways to get the Muse's data in**, in `public/`:
 
 - **`index.html`** — via the **Mind Monitor** phone app, which relays data over your

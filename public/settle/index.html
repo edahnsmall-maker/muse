@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Settling</title>
+<meta name="claude:search" content="Breath biofeedback made of glowing dust. A breathing belt, a Muse headband, a sample breath or a held finger moves thousands of golden particles: longer, softer breathing lets them settle, and abrupt breathing stirs them up. Three views: a seated body, a raked stone garden and an ink-style circle on a dark ground. A meditation visualizer.">
+<link rel="stylesheet" href="settle.css">
+</head>
+<body>
+<canvas id="view" aria-label="Glowing dust that moves with the breath"></canvas>
+
+<main id="start">
+  <h1>Settling</h1>
+  <p>Dust that follows your breath. It comes to rest as your breathing gets longer and softer.</p>
+  <div class="row">
+    <button id="belt" hidden>Connect belt</button>
+    <button id="muse" hidden>Connect Muse</button>
+    <button id="begin" hidden>Begin</button>
+    <button id="sample">Watch a sample breath</button>
+    <button id="finger" class="plain">Use my own breath</button>
+  </div>
+  <p id="where" class="small"></p>
+</main>
+
+<p id="line" role="status"></p>
+<div id="moods" class="row" hidden>
+  <button data-mood="ordinary" aria-pressed="true">Ordinary</button>
+  <button data-mood="softer" aria-pressed="false">Softer</button>
+  <button data-mood="abrupt" aria-pressed="false">Abrupt</button>
+</div>
+<nav id="views" aria-label="View" hidden>
+  <button data-view="0" aria-pressed="true">Body</button>
+  <button data-view="1" aria-pressed="false">Garden</button>
+  <button data-view="2" aria-pressed="false">Circle</button>
+</nav>
+<button id="gear" class="plain" aria-expanded="false" aria-controls="panel" hidden>Readings</button>
+<aside id="panel" hidden>
+  <canvas id="trace" aria-hidden="true"></canvas>
+  <dl><div><dt>Usual breath</dt><dd id="usual">–</dd></div><div><dt>Lately</dt><dd id="lately">–</dd></div><div><dt>Dust</dt><dd id="state">–</dd></div></dl>
+  <dl id="headrow"><div><dt>Head</dt><dd id="still">–</dd></div><div><dt>Mind (loose guess)</dt><dd id="mind">–</dd></div></dl>
+  <label>Sensitivity <input id="sense" type="range" min="0.4" max="2" step="0.1" value="1"></label>
+  <div class="row"><button id="flip" class="plain">Flip in and out</button><button id="again" class="plain">Learn my breath again</button><button id="full" class="plain">Full screen</button><button id="stop" class="plain">Stop</button></div>
+</aside>
+<script src="../polar.js"></script>
+<script src="../dsp.js"></script>
+<script src="core.js"></script>
+<script src="belt.js"></script>
+<script src="muse.js"></script>
+<script src="dust.js"></script>
+<script src="settle.js"></script>
+</body>
+</html>
